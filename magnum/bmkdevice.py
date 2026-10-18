@@ -1,5 +1,6 @@
 
 from copy import deepcopy
+from datetime import datetime, timezone
 
 from magnum import *
 
@@ -40,6 +41,7 @@ class BMKDevice:
             self.data["amphtrip"] = round(unpacked[7] / 10, 1)
             self.data["amphout"] = round(unpacked[8] * 100, 2)
             self.data["revision"] = str(round(unpacked[9] / 10, 2))
+            self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
             self.data["Fault"] = unpacked[10]
             if self.data["Fault"] == 0:
                 self.data["Fault_Text"] = "Reserved"

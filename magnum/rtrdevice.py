@@ -1,5 +1,5 @@
 from copy import deepcopy
-
+from datetime import datetime, timezone
 from magnum import *
 
 class RTRDevice:
@@ -10,6 +10,7 @@ class RTRDevice:
         self.deviceData["device"] = RTR
         self.deviceData["data"] = self.data
         self.data["revision"] = "0.0"
+        self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
         if self.trace:
             self.data["trace"]  = []
 

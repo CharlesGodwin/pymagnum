@@ -1,5 +1,6 @@
 
 from copy import deepcopy
+from datetime import datetime, timezone
 
 from magnum import *
 from magnum.inverterdevice import InverterDevice
@@ -112,6 +113,7 @@ class RemoteDevice:
 
     def setBaseValues(self, unpacked):
         # self.data["action"] = unpacked[0]
+        self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
         self.data["searchwatts"] = unpacked[1]
         value = unpacked[3]
         if(value > 100):
@@ -153,7 +155,8 @@ class RemoteDevice:
         elif packetType == REMOTE_80:
             self.setBaseValues(unpacked)
             # batterysize is ill defined in documentation
-            self.data["batterysize"] = (unpacked[2] * 10)
+            # changed in issue #78
+            self.data["batterysize"] = (unpacked[18] * 10)
             self.data["remotetimehours"] = unpacked[14]
             self.data["remotetimemins"] = unpacked[15]
             self.data["batteryefficiency"] = unpacked[16]

@@ -102,7 +102,7 @@ class Magnum:
         self.inverter_model = -1
         if device.startswith("!"):
             self.comm_device = device[1:]
-            self.stored_packets = self._load_packets(device)
+            self.stored_packets = self._load_packets( self.comm_device )
         else:
             self.stored_packets = None
             self.comm_device = device
@@ -234,6 +234,9 @@ class Magnum:
             packet = packet[:21]
         elif len(packet) == 17:  # takes care of classic
             packet = packet[:16]
+        # issue #75
+        elif  len(packet) == 20 and packet[0] != 0 and packet[14] in InverterDevice.inverter_models:
+            packet = bytearray(packet) + b"\x00"
         packetType = UNKNOWN
         if len(packet) > 0:
             packetLen = len(packet)

@@ -22,3 +22,4 @@ testing/**
 examples/test-mqtt.py
 docs/troubleshooting.rst
 .magdebug/**
+issue-78.jpg

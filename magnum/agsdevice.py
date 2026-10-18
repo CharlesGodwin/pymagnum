@@ -4,6 +4,7 @@ from copy import deepcopy
 from magnum import *
 from magnum.inverterdevice import InverterDevice
 
+from datetime import datetime, timezone
 
 class AGSDevice:
     status = {
@@ -45,6 +46,7 @@ class AGSDevice:
         self.deviceData["device"] = AGS
         self.deviceData["data"] = self.data
         self.data["revision"] = str('0.0')
+        self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
         self.data["status"] = 0
         self.data["status_text"] = ""
         self.data["running"] = False

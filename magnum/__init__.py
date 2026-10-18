@@ -4,7 +4,7 @@
 # SPDX-License-Identifier:    BSD-3-Clause
 #
 #  BUILDINFO
-__version__="2.0.8"
+__version__="2.0.8a3"
 #
 # names of devices
 #

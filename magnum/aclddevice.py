@@ -1,4 +1,5 @@
 from copy import deepcopy
+from datetime import datetime, timezone
 
 from magnum import *
 
@@ -13,6 +14,8 @@ class ACLDDevice:
         if self.trace:
             self.data["trace"]  = []
         self.data["revision"] = str("0.0")
+        self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
+
 
     def parse(self, packet):
         packetType = packet[0]

@@ -1,6 +1,6 @@
 
 from copy import deepcopy
-
+from datetime import datetime, timezone
 from magnum import *
 
 class InverterDevice:
@@ -105,6 +105,7 @@ class InverterDevice:
         self.deviceData["device"] = INVERTER
         self.deviceData["data"] = self.data
         self.data["revision"] = str(0.0)
+        self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
         self.data["mode"] = 0
         self.data["mode_text"] = ""
         self.data["fault"] = 0

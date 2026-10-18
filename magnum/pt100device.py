@@ -1,7 +1,7 @@
 
 import math
 from copy import deepcopy
-
+from datetime import datetime, timezone
 from magnum import *
 from magnum.inverterdevice import InverterDevice
 
@@ -16,6 +16,7 @@ class PT100Device:
         if self.trace:
             self.data["trace"]  = []
         self.data['revision'] = '1.x' # from 0xC2
+        self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
         # Start of C1
         self.data["address"] = 0
         self.data["mode"] = 0
