@@ -1,3 +1,4 @@
+__lazy_modules__ = ["datetime"]
 from copy import deepcopy
 from datetime import datetime, timezone
 from magnum import *
@@ -10,7 +11,6 @@ class RTRDevice:
         self.deviceData["device"] = RTR
         self.deviceData["data"] = self.data
         self.data["revision"] = "0.0"
-        self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
         if self.trace:
             self.data["trace"]  = []
 
@@ -20,6 +20,7 @@ class RTRDevice:
         if self.trace:
             self.data["trace"].append((packetType, packet[1].hex().upper()))
             self.data["trace"]=list(set(self.data["trace"]))
+            self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
         if packetType == RTR_91:
             self.data["revision"] = str(round(unpacked[1] / 10))
 

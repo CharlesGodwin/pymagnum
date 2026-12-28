@@ -1,5 +1,5 @@
+__lazy_modules__ = ["datetime"]
 
-import math
 from copy import deepcopy
 from datetime import datetime, timezone
 from magnum import *
@@ -16,7 +16,6 @@ class PT100Device:
         if self.trace:
             self.data["trace"]  = []
         self.data['revision'] = '1.x' # from 0xC2
-        self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
         # Start of C1
         self.data["address"] = 0
         self.data["mode"] = 0
@@ -70,6 +69,7 @@ class PT100Device:
         if self.trace:
             self.data["trace"] .append((packetType, packet[1].hex().upper()))
             self.data["trace"]= list(set(self.data["trace"]))
+            self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
         address = unpacked[1] & 0X07
         if packetType == PT_C1 and address == 0:
             self.data['address'] = address

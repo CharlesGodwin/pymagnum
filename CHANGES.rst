@@ -1,11 +1,12 @@
 =======================
  pyMagnum Release Notes
  ======================
- Version 2.0.8 2026/10/17
+ Version 2.0.8 2026/12/28
  ------------------------
 - Added support for MSH3012 that has a 20 byte inverter record
-- Added timestsmp to each device record to tell if device is offline
-- Fixed bateerysize calculation
+- Added timestamp to each device record to tell if device is offline
+- Fixed cleanup to leave UNKNOWN  as is if it can't be successfully merged with next record
+- Fixed batterysize calculation
 - New magtest.sh script to test and leave no artifacts
 - Updated the PyPi publishing process and install to use pyproject.toml
 - Fixed copyright notices

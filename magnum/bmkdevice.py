@@ -1,3 +1,4 @@
+__lazy_modules__ = ["datetime"]
 
 from copy import deepcopy
 from datetime import datetime, timezone
@@ -31,6 +32,7 @@ class BMKDevice:
         if self.trace:
             self.data["trace"] .append((packetType, packet[1].hex().upper()))
             self.data["trace"]= list(set(self.data["trace"]))
+            self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
         if packetType == BMK_81:
             self.data["soc"] = unpacked[1]
             self.data["vdc"] = round(unpacked[2] / 100, 2)
@@ -41,7 +43,6 @@ class BMKDevice:
             self.data["amphtrip"] = round(unpacked[7] / 10, 1)
             self.data["amphout"] = round(unpacked[8] * 100, 2)
             self.data["revision"] = str(round(unpacked[9] / 10, 2))
-            self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
             self.data["Fault"] = unpacked[10]
             if self.data["Fault"] == 0:
                 self.data["Fault_Text"] = "Reserved"

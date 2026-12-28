@@ -1,4 +1,5 @@
 
+__lazy_modules__ = ["datetime"]
 from copy import deepcopy
 
 from magnum import *
@@ -46,7 +47,6 @@ class AGSDevice:
         self.deviceData["device"] = AGS
         self.deviceData["data"] = self.data
         self.data["revision"] = str('0.0')
-        self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
         self.data["status"] = 0
         self.data["status_text"] = ""
         self.data["running"] = False
@@ -65,6 +65,7 @@ class AGSDevice:
         if self.trace:
             self.data["trace"].append((packetType, packet[1].hex().upper()))
             self.data["trace"]= list(set(self.data["trace"]))
+            self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
         if packetType == AGS_A1:
             self.data["status"] = unpacked[1]
             if self.data["status"] in (3, 6, 7, 8, 12, 13, 14, 18, 19, 26, 27):

@@ -1,3 +1,4 @@
+__lazy_modules__ = ["datetime"]
 
 from copy import deepcopy
 from datetime import datetime, timezone
@@ -113,7 +114,6 @@ class RemoteDevice:
 
     def setBaseValues(self, unpacked):
         # self.data["action"] = unpacked[0]
-        self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
         self.data["searchwatts"] = unpacked[1]
         value = unpacked[3]
         if(value > 100):
@@ -142,6 +142,7 @@ class RemoteDevice:
         if self.trace:
             self.data["trace"] .append((packetType, packet[1].hex().upper()))
             self.data["trace"]= list(set(self.data["trace"]))
+            self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
         if packetType == REMOTE_C:
             self.setBaseValues(unpacked)
             #

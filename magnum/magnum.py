@@ -235,7 +235,9 @@ class Magnum:
         elif len(packet) == 17:  # takes care of classic
             packet = packet[:16]
         # issue #75
-        elif  len(packet) == 20 and packet[0] != 0 and packet[14] in InverterDevice.inverter_models:
+        # elif  len(packet) == 20 and packet[0] != 0 and packet[14] in InverterDevice.inverter_models:
+        #     packet = bytearray(packet) + b"\x00"
+        elif len(packet) == 20 and InverterDevice.inverter_models.get(packet[14]) == "MSH3012M":
             packet = bytearray(packet) + b"\x00"
         packetType = UNKNOWN
         if len(packet) > 0:
@@ -280,7 +282,8 @@ class Magnum:
                     if packet[-7:] == self.sevenzeros:
                         packetType = REMOTE_00
                     else:
-                        if version == (self.inverter_revision and model == self.inverter_model) or self.inverter_revision == -1:
+                        # if version == (self.inverter_revision and model == self.inverter_model) or self.inverter_revision == -1:
+                        if (version == self.inverter_revision and model == self.inverter_model) or self.inverter_revision == -1:
                             packetType = INV
                         else:
                             packetType = REMOTE_00
@@ -338,26 +341,22 @@ class Magnum:
             return([packetType, packet, fields, self.unpackFormats[packetType]])
 
     #
-    # cleanup looks for consecutive UNKNOWN packet pairs and concatenates the pair
+    # cleanup looks for two consecutive UNKNOWN packet pairs and concatenates the pair
     # and attempts to parse the result. It has reasonable success.
     #
     def cleanup(self, messages):
         cleaned = []
-        lastone = len(messages) - 2
-        ignoreit = False
-        for index, message in enumerate(messages):
-            if ignoreit:
-                ignoreit = False
-            elif index > lastone or message[0] != UNKNOWN:
-                ignoreit = False
-                cleaned.append(message)
-            else:
-                nextmessage = messages[index + 1]
-                if nextmessage[0] == UNKNOWN:
-                    # we may have a match
-                    newmessage = self._parsePacket(message[1] + nextmessage[1])
-                    ignoreit = True
+        index = 0
+        while index < len(messages):
+            message = messages[index]
+            if message[0] == "UNKNOWN" and messages[index+1][0] == "UNKNOWN":
+                newmessage = self._parsePacket(message[1] + messages[index+1][1])
+                if newmessage[0] != UNKNOWN: # merger worked
                     cleaned.append(newmessage)
+                    index += 1 # skip next message
+                    continue
+            cleaned.append(message)
+            index += 1
         return cleaned
     #
     #     returns an array of device ordered dictionary

@@ -1,3 +1,4 @@
+__lazy_modules__ = ["datetime"]
 
 from copy import deepcopy
 from datetime import datetime, timezone
@@ -105,7 +106,6 @@ class InverterDevice:
         self.deviceData["device"] = INVERTER
         self.deviceData["data"] = self.data
         self.data["revision"] = str(0.0)
-        self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
         self.data["mode"] = 0
         self.data["mode_text"] = ""
         self.data["fault"] = 0
@@ -137,6 +137,7 @@ class InverterDevice:
         if self.trace:
             self.data["trace"].append((packetType, packet[1].hex().upper()))
             self.data["trace"]=list(set(self.data["trace"]))
+            self.data['timestamp'] = datetime.now(timezone.utc).replace(microsecond=0).astimezone().isoformat()
         if packetType in( INV, INV_C):
             self.data["mode"] = unpacked[0]
             self.data["fault"] = unpacked[1]
