@@ -1,7 +1,7 @@
 =======================
  pyMagnum Release Notes
  ======================
- Version 2.0.8 2026/12/28
+ Version 2.0.8 2026/12/31
  ------------------------
 - Added support for MSH3012 that has a 20 byte inverter record
 - Added timestamp to each device record to tell if device is offline

@@ -346,10 +346,11 @@ class Magnum:
     #
     def cleanup(self, messages):
         cleaned = []
-        index = 0
-        while index < len(messages):
+        index:int  = 0
+        size: int = len(messages)
+        while index < size:
             message = messages[index]
-            if message[0] == "UNKNOWN" and messages[index+1][0] == "UNKNOWN":
+            if message[0] == "UNKNOWN" and index < (size -1) and messages[index+1][0] == "UNKNOWN":
                 newmessage = self._parsePacket(message[1] + messages[index+1][1])
                 if newmessage[0] != UNKNOWN: # merger worked
                     cleaned.append(newmessage)
