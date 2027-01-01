@@ -71,7 +71,7 @@ class RemoteDevice:
         self.data["quietendtime"] = 0
         self.data["exercisedays"] = 0
         self.data["exercisestart"] = 0
-        self.data["exerciseruntime"] = 0
+        self.data["exerciseruntime"] = 0.0
         self.data["topoff"] = 0
         # A4
         self.data["warmup"] = 0
@@ -210,11 +210,12 @@ class RemoteDevice:
             minutes = unpacked[15] * 15
             self.data["quietendtime"] = (
                 (minutes // 60) * 100) + (minutes % 60)
-            minutes = unpacked[16] * 15
+            self.data["exercisedays"] = unpacked[16]
+            minutes = unpacked[17] * 15
             self.data["exercisestart"] = (
                 (minutes // 60) * 100) + (minutes % 60)
-            self.data["runtime"] = unpacked[17] / 10
-            self.data["topoff"] = unpacked[18]
+            self.data["exerciseruntime"] = unpacked[18] / 10
+            self.data["topoff"] = unpacked[19]
         elif packetType == REMOTE_A4:
             self.setBaseValues(unpacked)
             self.data["warmup"] = unpacked[14]
