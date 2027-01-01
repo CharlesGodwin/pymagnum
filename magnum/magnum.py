@@ -45,7 +45,7 @@ class Magnum:
     :type packets: int, optional
     :param cleanpackets: Allow system to try to fixup adjacent packets by merging them, defaults to True
     :type cleanpackets: boolean, optional
-    :param timeout: How much time delay, in fractions of second, to trigger end of packet, defaults to 0.001 second
+    :param timeout: How much time delay, in fractions of second, to trigger end of packet, defaults to 0.005 second
     :type timeout: float, optional
     :param trace: Enable adding last of every packet type processed. The packets, as HEX strings, are appended to data object, Defaults to False
     :type trace: boolean, optional

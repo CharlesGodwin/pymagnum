@@ -8,7 +8,7 @@ pyMagnum API
 
     This class handles all intercommunications with the network
 
-.. method:: __init__(device='/dev/ttyUSB0', timeout=0.001, packets=50, cleanpackets=True, trace=False)
+.. method:: __init__(device='/dev/ttyUSB0', timeout=0.005, packets=50, cleanpackets=True, trace=False)
 
     :param device:
         The serial device to connect to, defaults to `/dev/ttyUSB0`
@@ -24,7 +24,7 @@ pyMagnum API
         Allow object to try to fixup two adjacent :const:`UNKNOWN` packets by merging them, defaults to :const:`True`
 
     :param float timeout:
-        How much time delay, in fractions of second,  to trigger end of packet, defaults to 0.001 second
+        How much time delay, in fractions of second,  to trigger end of packet, defaults to 0.005 second
 
     :param boolean trace:
         Enable adding a list of every packet processed since last getDevices(). The trace, is added to the "trace" dictionary item as a list of packet type and HEX of packet pairs, Defaults to :const:`False`
