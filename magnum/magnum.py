@@ -219,6 +219,12 @@ class Magnum:
         packetsleft = self.packetcount
         self.reader.reset_input_buffer()
         #
+        # The port was probably opened in the middle of a packet.
+        # Discard data until the first inter packet gap, so the first packet is a whole one
+        #
+        while len(self.reader.read(self.reader.in_waiting or 1)) != 0:
+            pass
+        #
         # Start of packet reads into a list of bytearray()
         # This is a tight loop
         #
