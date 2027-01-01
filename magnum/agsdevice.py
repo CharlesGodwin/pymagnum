@@ -73,6 +73,8 @@ class AGSDevice:
             else:
                 self.data["running"] = False
             self.data["revision"] = str(round(unpacked[2] / 10, 1))
+            # Fahrenheit, converted to Celsius. High values are not temperatures and are left as is:
+            # 250 too hot (the remote shows "TS Hot"), 251 too cold, 252 sensor is open
             self.data["temp"] = float(unpacked[3])
             if self.data["temp"] < 105.0:
                 self.data["temp"] = round((self.data["temp"] - 32) * 5 / 9, 1)
