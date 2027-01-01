@@ -100,6 +100,7 @@ class Magnum:
         self.acld = None
         self.inverter_revision = -1
         self.inverter_model = -1
+        self.notclassic = set()
         if device.startswith("!"):
             self.comm_device = device[1:]
             self.stored_packets = self._load_packets( self.comm_device )
@@ -149,13 +150,29 @@ class Magnum:
         - tuple of unpacked values - Based on ME documentation
         '''
         packets = self.readPackets()
-        messages = []
+        #
+        # flip here, once, so cleanup() can parse merged packets again
+        #
+        if self.flip:
+            packets = [bytearray(~byte & 0xff for byte in packet) for packet in packets]
+        messages = [self._parsePacket(packet) for packet in packets]
+        #
+        # There is only one inverter and one remote on a network. If one of them is sending
+        # full length packets then a 16 byte "classic" packet from it is really a piece
+        # of a longer packet. Treat it as UNKNOWN so cleanup can merge it.
+        #
+        seen = set(message[0] for message in messages)
+        self.notclassic = set()
+        if INV in seen:
+            self.notclassic.add(INV_C)
+        if any(name.startswith("REMOTE_") and name != REMOTE_C for name in seen):
+            self.notclassic.add(REMOTE_C)
         unknown = 0
-        for packet in packets:
-            message = self._parsePacket(packet)
+        for index, message in enumerate(messages):
+            if message[0] in self.notclassic:
+                message = messages[index] = [UNKNOWN, packets[index], {}, self.unpackFormats[UNKNOWN]]
             if message[0] == UNKNOWN:
                 unknown += 1
-            messages.append(message)
         #
         # if there at least 2 UNKNOWN packets
         # attempt to clean them up
@@ -202,6 +219,12 @@ class Magnum:
         packetsleft = self.packetcount
         self.reader.reset_input_buffer()
         #
+        # The port was probably opened in the middle of a packet.
+        # Discard data until the first inter packet gap, so the first packet is a whole one
+        #
+        while len(self.reader.read(self.reader.in_waiting or 1)) != 0:
+            pass
+        #
         # Start of packet reads into a list of bytearray()
         # This is a tight loop
         #
@@ -225,11 +248,6 @@ class Magnum:
 
     def _parsePacket(self, packet):
         # Needs work 2023-12-28
-        if self.flip and len(packet) > 0:
-            new_packet = []
-            for i in range(len(packet)):
-                new_packet.append((~packet[i]) & 0xff)
-            packet = bytearray(new_packet)
         if len(packet) == 22:
             packet = packet[:21]
         elif len(packet) == 17:  # takes care of classic
@@ -352,9 +370,9 @@ class Magnum:
             message = messages[index]
             if message[0] == "UNKNOWN" and index < (size -1) and messages[index+1][0] == "UNKNOWN":
                 newmessage = self._parsePacket(message[1] + messages[index+1][1])
-                if newmessage[0] != UNKNOWN: # merger worked
+                if newmessage[0] != UNKNOWN and newmessage[0] not in self.notclassic: # merger worked
                     cleaned.append(newmessage)
-                    index += 1 # skip next message
+                    index += 2 # skip both halves
                     continue
             cleaned.append(message)
             index += 1
