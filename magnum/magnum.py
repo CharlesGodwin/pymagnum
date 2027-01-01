@@ -57,7 +57,7 @@ class Magnum:
     #
     default_remote = 'BBBBBbBBBBBBBB'
     unpackFormats = {
-        AGS_A1: 'BbBbBB',
+        AGS_A1: 'BbBBBB',
         AGS_A2: 'BBBHB',
         BMK_81: 'BbHhHHhHHBB',
         INV:   'BBhhBBBBBBBBBBBBhb',
