@@ -50,6 +50,8 @@ class BMKDevice:
                 self.data["Fault_Text"] = "Normal"
             elif self.data["Fault"] == 2:
                 self.data["Fault_Text"] = "Fault Start"
+            else:
+                self.data["Fault_Text"] = "Unknown"
 
     def getDevice(self):
         device = deepcopy(self.deviceData)
