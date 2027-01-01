@@ -158,8 +158,10 @@ class RemoteDevice:
             # batterysize is ill defined in documentation
             # changed in issue #78
             self.data["batterysize"] = (unpacked[18] * 10)
-            self.data["remotetimehours"] = unpacked[14]
-            self.data["remotetimemins"] = unpacked[15]
+            # some remotes leave the time as 0:00 in this packet, keep the time from REMOTE_A0
+            if unpacked[14] != 0 or unpacked[15] != 0:
+                self.data["remotetimehours"] = unpacked[14]
+                self.data["remotetimemins"] = unpacked[15]
             self.data["batteryefficiency"] = unpacked[16]
             # self.data["resetbmk"] = unpacked[17]
         elif packetType == REMOTE_A0:
