@@ -63,7 +63,7 @@ create table if not exists REMOTE (
 	`quietendtime` integer default NULL,
 	`exercisedays` integer default NULL,
 	`exercisestart` integer default NULL,
-	`exerciseruntime` integer default NULL,
+	`exerciseruntime` float default NULL,
 	`topoff` integer default NULL,
 	`warmup` integer default NULL,
 	`cool` integer default NULL,
