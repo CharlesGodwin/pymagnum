@@ -170,7 +170,7 @@ def main():
                     print(f"{magnum.PT100} has limited support, contact the author.")
                 if device_list[magnum.ACLD] == True:
                     print(
-                        "f{magnum.ACLD} is not currently supported, contact the author.")
+                        f"{magnum.ACLD} is not currently supported, contact the author.")
             if args.log:
                 print(f"Output was logged to {logfile}")
         except Exception as e:

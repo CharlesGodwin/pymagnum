@@ -182,6 +182,8 @@ class InverterDevice:
 
             if self.data["fault"] in self.faults:
                 self.data["fault_text"] = self.faults[self.data["fault"]]
+            else:
+                self.data["fault_text"] = "Unknown"
             self.data["chgled_text"] = "Off" if self.data["chgled"] == 0 else "On"
             self.data["invled_text"] = "Off" if self.data["invled"] == 0 else "On"
             if self.data["mode"] in self.modes:
