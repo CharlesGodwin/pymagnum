@@ -149,6 +149,11 @@ class Magnum:
         - tuple of unpacked values - Based on ME documentation
         '''
         packets = self.readPackets()
+        #
+        # flip here, once, so cleanup() can parse merged packets again
+        #
+        if self.flip:
+            packets = [bytearray(~byte & 0xff for byte in packet) for packet in packets]
         messages = []
         unknown = 0
         for packet in packets:
@@ -225,11 +230,6 @@ class Magnum:
 
     def _parsePacket(self, packet):
         # Needs work 2023-12-28
-        if self.flip and len(packet) > 0:
-            new_packet = []
-            for i in range(len(packet)):
-                new_packet.append((~packet[i]) & 0xff)
-            packet = bytearray(new_packet)
         if len(packet) == 22:
             packet = packet[:21]
         elif len(packet) == 17:  # takes care of classic
@@ -354,7 +354,7 @@ class Magnum:
                 newmessage = self._parsePacket(message[1] + messages[index+1][1])
                 if newmessage[0] != UNKNOWN: # merger worked
                     cleaned.append(newmessage)
-                    index += 1 # skip next message
+                    index += 2 # skip both halves
                     continue
             cleaned.append(message)
             index += 1
